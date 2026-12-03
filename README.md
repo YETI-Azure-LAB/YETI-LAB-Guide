@@ -79,6 +79,20 @@ Backend and database servers remain private and have no public IP addresses.
 | Team 05 | [YETI-StartUp-05](https://github.com/YETI-Azure-LAB/YETI-StartUp-05) | [YETI-StartUp-05 Project](https://github.com/orgs/YETI-Azure-LAB/projects/5) |
 | Team 06 | [YETI-StartUp-06](https://github.com/YETI-Azure-LAB/YETI-StartUp-06) | [YETI-StartUp-06 Project](https://github.com/orgs/YETI-Azure-LAB/projects/6) |
 
+## Minimal Full-Stack LAB Guides
+
+The YETI minimal full-stack uses Debian 13, NGINX, Certbot, React, Vite, JavaScript, Node.js, Express, Prisma and PostgreSQL. Each guide applies to every startup and assumes the prepared base code.
+
+| Guide | Server / Purpose |
+|---|---|
+| [NGINX](nginx.md) | Frontend VM: React/Vite PWA and API reverse proxy |
+| [Certbot](certbot.md) | Frontend VM: HTTPS certificates |
+| [PostgreSQL](postgresql.md) | Private database VM |
+| [Prisma](prisma.md) | Backend VM: ORM and migrations |
+| [Express API](api.md) | Backend VM: REST API and Key Vault integration |
+
+**Secrets rule:** Do not use `.env` files. Store secret values only in Azure Key Vault; only the trusted backend may retrieve them.
+
 ## Development Workflow
 
 ```mermaid
