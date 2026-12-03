@@ -85,6 +85,7 @@ The YETI minimal full-stack uses Debian 13, NGINX, Certbot, React, Vite, JavaScr
 
 | Guide | Server / Purpose |
 |---|---|
+| [React + Vite](react-vite.md) | Frontend development and production build |
 | [NGINX](nginx.md) | Frontend VM: React/Vite PWA and API reverse proxy |
 | [Certbot](certbot.md) | Frontend VM: HTTPS certificates |
 | [PostgreSQL](postgresql.md) | Private database VM |
