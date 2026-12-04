@@ -38,6 +38,10 @@ echo '<h1>Hello World from YETI Azure Startup!</h1>' > /var/www/yeti-pwa/index.h
 ## 3. Configure NGINX
 
 ```bash
+# Configure NGINX for long Azure DNS names
+echo 'server_names_hash_bucket_size 128;' | \
+sudo tee /etc/nginx/conf.d/server-names.conf > /dev/null
+
 # Configure the default website
 sudo tee /etc/nginx/sites-available/default > /dev/null <<'EOF'
 server {
