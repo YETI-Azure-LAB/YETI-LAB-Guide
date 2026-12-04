@@ -92,6 +92,7 @@ The YETI minimal full-stack uses Debian 13, NGINX, Certbot, React, Vite, JavaScr
 | [Prisma](prisma.md) | Backend VM: ORM and migrations |
 | [Express API](api.md) | Backend VM: REST API and Key Vault integration |
 | [Initial password reset script (Bash)](set-yeti-initial-passwords.sh) | Instructor-only Bash/Azure CLI tool for workshop accounts |
+| [SSH public key from PEM](ssh-key.md) | Derive and handle a public SSH key safely |
 
 **Secrets rule:** Do not use `.env` files. Store secret values only in Azure Key Vault; only the trusted backend may retrieve them.
 
