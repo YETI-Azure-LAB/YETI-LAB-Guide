@@ -1,14 +1,14 @@
 # YETI Azure LAB – Code to Impress
 
 **Software Startup in a Day – Microsoft Azure & Debian Linux**  
-**Datum:** 05.12.2026  
-**Umgebung:** Microsoft Azure | Debian GNU/Linux | SSH | Terminal
+**Date:** 5 December 2026  
+**Environment:** Microsoft Azure | Debian GNU/Linux | SSH | Terminal
 
 ---
 
 ## 01 – Connect to Microsoft Azure
 
-Verbindung zu zwei virtuellen Linux-Maschinen über SSH mit einem privaten Schlüssel. Die Befehle jeweils in einem separaten lokalen Terminal ausführen.
+Connect to two Linux virtual machines via SSH using a private key. Run each command in a separate local terminal.
 
 ```bash
 # Connect to Azure Virtual Machine 01
@@ -20,7 +20,7 @@ ssh -i /home/christian/Downloads/YETY-VM-2026_key.pem YETI00@51.116.237.44
 
 ## 02 – Discover your Linux Environment
 
-Ermitteln des Benutzers, Hostnamens, Betriebssystems und der Virtualisierungsumgebung.
+Identify the current user, hostname, operating system, and virtualization environment.
 
 ```bash
 # Display the current user
@@ -38,7 +38,7 @@ ip -br a
 
 ## 03 – Update the Package Repository
 
-Aktualisieren der verfügbaren Paketinformationen aus den Debian-Repositorys.
+Update the available package information from the Debian repositories.
 
 ```bash
 # Update Debian package repository information
@@ -47,7 +47,7 @@ sudo apt update
 
 ## 04 – Visualize your Linux System
 
-Fastfetch visualisiert die technischen Eigenschaften der virtuellen Maschine direkt im Terminal.
+Fastfetch visualizes the technical specifications of the virtual machine directly in the terminal.
 
 ```bash
 # Install Fastfetch
@@ -59,7 +59,7 @@ fastfetch
 
 ## 05 – Discover your Microsoft Azure Infrastructure
 
-Abrufen der Azure-spezifischen Metadaten über den Azure Instance Metadata Service (IMDS). Die VM kann damit ihre eigene Cloud-Umgebung identifizieren.
+Retrieve Azure-specific metadata through the Azure Instance Metadata Service (IMDS). This allows the VM to identify its own cloud environment.
 
 ```bash
 # Retrieve Azure Virtual Machine metadata
@@ -69,11 +69,11 @@ curl -s -H "Metadata: true" --noproxy "*" \
 | python3 -m json.tool
 ```
 
-Die Ausgabe enthält unter anderem Azure-Region, Subscription, Resource Group, VM-Größe und VM-ID. Voraussetzung: curl und Python 3 sind installiert.
+The output includes the Azure region, subscription, resource group, VM size, and VM ID. Prerequisite: curl and Python 3 must be installed.
 
 ## 06 – Real-Time Infrastructure Monitoring
 
-Btop zeigt CPU, Arbeitsspeicher, Netzwerkverkehr, Festplattenaktivität und Prozesse in Echtzeit.
+Btop displays CPU usage, memory usage, network traffic, disk activity, and processes in real time.
 
 ```bash
 # Install the resource monitoring tool
@@ -87,7 +87,7 @@ btop
 
 ## 07 – Explore the Linux File System
 
-Midnight Commander ist ein interaktiver Dateiexplorer direkt im Terminal.
+Midnight Commander is an interactive file manager that runs directly in the terminal.
 
 ```bash
 # Install Midnight Commander
@@ -101,7 +101,7 @@ mc
 
 ## 08 – Visualize the Linux Directory Structure
 
-Darstellung der hierarchischen Verzeichnisstruktur des Linux-Betriebssystems.
+Visualize the hierarchical directory structure of the Linux operating system.
 
 ```bash
 # Install the directory visualization tool
@@ -119,7 +119,7 @@ tree -L 2 ~
 
 ## 09 – From Cloud Infrastructure to Agentic Development
 
-Installation des KI-gestützten Coding Agents Pi direkt auf der Azure-VM.
+Install the AI-powered Pi Coding Agent directly on the Azure VM.
 
 ```bash
 # Download and install the Pi Coding Agent
@@ -131,7 +131,7 @@ curl -fsSL https://pi.dev/install.sh | sh
 pi
 ```
 
-Gegebenenfalls muss ein unterstützter KI-Anbieter konfiguriert werden. Das Installationsskript vor der Ausführung prüfen. Der Installationsbefehl wurde hier nicht ausgeführt oder aktuell verifiziert.
+A supported AI provider may need to be configured. Review the installation script before executing it. The installation command has not been executed or independently verified for this guide.
 
 ---
 
@@ -152,4 +152,4 @@ Gegebenenfalls muss ein unterstützter KI-Anbieter konfiguriert werden. Das Inst
 
 **From an empty Virtual Machine to an AI-powered development environment.**
 
-> Sicherheit: Private SSH-Schlüssel niemals in GitHub hochladen. SSH-Zugriff auf autorisierte Quell-IP-Adressen beschränken. Die angegebenen IP-Adressen und der Dateiname `YETY-VM-2026_key.pem` wurden unverändert übernommen. Vor öffentlicher Weitergabe des LAB-Guides empfiehlt sich die Ersetzung der konkreten Zugangsdaten durch Platzhalter.
+> Security: Never upload private SSH keys to GitHub. Restrict SSH access to authorized source IP addresses. The supplied IP addresses and the filename `YETY-VM-2026_key.pem` have been preserved exactly as provided. Before sharing this lab guide publicly, replace the specific connection details with placeholders.
