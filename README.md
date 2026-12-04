@@ -93,7 +93,7 @@ The YETI minimal full-stack uses Debian 13, NGINX, Certbot, React, Vite, JavaScr
 | [Express API](api.md) | Backend VM: REST API and Key Vault integration |
 | [Initial password reset script (Bash)](set-yeti-initial-passwords.sh) | Instructor-only Bash/Azure CLI tool for workshop accounts |
 | [SSH public key from PEM](ssh-key.md) | Derive and handle a public SSH key safely |
-| [Infrastructure as Code VM](vm.md) | Minimal Bash script for a Debian 13 three-tier VM setup |
+| [Infrastructure as Code VM](vm.md) | Manual Azure CLI commands for a Debian 13 VM |
 
 **Secrets rule:** Do not use `.env` files. Store secret values only in Azure Key Vault; only the trusted backend may retrieve them.
 

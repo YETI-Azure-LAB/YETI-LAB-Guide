@@ -1,52 +1,70 @@
-# Infrastructure as Code — Create a Debian VM
+# Azure CLI — Create One Debian 13 VM
 
-Use [create-yeti-vm.sh](create-yeti-vm.sh) from the VS Code Bash terminal. The script creates one Debian 13 VM, its NIC, NSG and subnet. It uses the workshop Resource Group and asks for `CREATE-VM` before creating billable resources.
+This is a **manual Infrastructure as Code exercise**. Type or paste the commands one by one in the VS Code Bash terminal. There is no automation script and no confirmation prompt.
+
+> This minimal example follows the manually created frontend VM. It creates billable resources and opens SSH to the internet for the workshop. Restrict SSH to a known IP address before using this outside the classroom.
 
 ```mermaid
 flowchart LR
-  CLI[Azure CLI / Bash] --> VNet[VNet]
-  VNet --> FE[Frontend subnet + public VM]
-  VNet --> BE[Backend subnet + private VM]
-  VNet --> DB[Database subnet + private VM]
+  Bash[VS Code Bash terminal] --> CLI[Azure CLI]
+  CLI --> VM[Debian 13 VM]
+  CLI --> NIC[Network interface]
+  CLI --> PIP[Public IP]
+  CLI --> NSG[NSG: SSH 22]
 ```
 
-## Before you start
-
-1. Sign in: `az login`
-2. Create a public key from the downloaded PEM file: [ssh-key.md](ssh-key.md).
-3. Know your current public IP address and add `/32`, for example `203.0.113.10/32`.
-4. Review the VM size in the script. `Standard_D2lds_v7` follows the manual example and has ongoing cost.
-
-## Create the three-tier VMs
+## 1. Sign in and select the subscription
 
 ```bash
-chmod +x create-yeti-vm.sh
-
-# Public frontend VM; SSH is limited to the workshop public IP/CIDR.
-./create-yeti-vm.sh 01 frontend /path/to/YETY-VM-2026_key.pub 203.0.113.10/32
-
-# Private backend VM; no public IP.
-./create-yeti-vm.sh 01 backend /path/to/YETY-VM-2026_key.pub
-
-# Private database VM; no public IP.
-./create-yeti-vm.sh 01 database /path/to/YETY-VM-2026_key.pub
+az login
+az account set --subscription "220f1d9c-c9fc-4c70-b50b-28b90b27cb7a"
+az account show --output table
 ```
 
-Replace `01` with the startup number. The script creates resources only in the matching `RG-YETI-Startup-NN` Resource Group.
+## 2. Set the values for Startup 01
 
-## What the script creates
-
-- `vnet-yeti-startup-NN` with separate frontend, backend and database subnets.
-- One Network Security Group per VM.
-- A static public IP and source-restricted SSH rule **only** for the frontend VM.
-- Debian 13, 32 GB Premium SSD, SSH-key authentication and tags: `Owner`, `Project`, `Purpose`.
-
-Backend and database VMs have no public IP. Reach them only through the frontend VM or another approved private-access method. Add HTTP/HTTPS and internal API/database NSG rules deliberately; do not open all ports to the internet.
-
-## Verify
+Change only the values that belong to your startup and VM purpose.
 
 ```bash
-az vm list --resource-group RG-YETI-Startup-01 --show-details --output table
+RESOURCE_GROUP="RG-YETI-Startup-01"
+LOCATION="germanywestcentral"
+VM_NAME="vm-yeti-startup-01-frontend"
+ADMIN_USER="yeti"
+SSH_KEY="/home/christian/Downloads/YETY-VM-2026_key.pub"
 ```
 
-Destroy unused workshop resources after the exercise to avoid ongoing cost.
+The SSH key must be a **public** `.pub` file. See [ssh-key.md](ssh-key.md).
+
+## 3. Create the VM
+
+```bash
+az vm create \
+  --resource-group "$RESOURCE_GROUP" \
+  --name "$VM_NAME" \
+  --location "$LOCATION" \
+  --image "Debian:debian-13:13-gen2:latest" \
+  --size "Standard_D2lds_v7" \
+  --admin-username "$ADMIN_USER" \
+  --ssh-key-values "$SSH_KEY" \
+  --os-disk-size-gb 32 \
+  --storage-sku "Premium_LRS" \
+  --public-ip-sku "Standard" \
+  --nsg-rule "SSH" \
+  --tags Owner="YETI01" Project="Azure-StartUp" Purpose="Frontend"
+```
+
+Azure creates the VM, operating-system disk, network interface, public IP, network security group, virtual network, and subnet if they do not already exist.
+
+## 4. Display the public IP and connect
+
+```bash
+PUBLIC_IP=$(az vm show -d --resource-group "$RESOURCE_GROUP" --name "$VM_NAME" --query publicIps --output tsv)
+echo "$PUBLIC_IP"
+ssh -i /home/christian/Downloads/YETY-VM-2026_key.pem "$ADMIN_USER@$PUBLIC_IP"
+```
+
+## Three-tier reminder
+
+Use this simple command first to learn VM creation. For the actual architecture, only the **frontend** receives a public IP. The backend and database VMs must be private and use dedicated subnets and NSG rules.
+
+After the workshop, stop or delete unused VMs to avoid ongoing cost.
