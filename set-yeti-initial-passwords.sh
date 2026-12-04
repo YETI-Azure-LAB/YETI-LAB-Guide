@@ -46,7 +46,7 @@ read -r -p 'This resets yeti01 through yeti30. Type RESET-YETI to continue: ' co
   exit 0
 }
 
-body=$(jq -nc --arg password "$password" '{passwordProfile:{password:$password,forceChangePasswordNextSignIn:true,forceChangePasswordNextSignInWithMfa:false}}')
+body=$(jq -nc --arg password "$password" '{passwordProfile:{password:$password,forceChangePasswordNextSignIn:false,forceChangePasswordNextSignInWithMfa:false}}')
 trap 'unset password body confirmation' EXIT
 
 for number in $(seq -w 1 30); do
@@ -69,5 +69,5 @@ done
 if [[ "$DRY_RUN" == true ]]; then
   echo 'Preview completed. No passwords were changed.'
 else
-  echo 'Completed: all 30 accounts require a password change at first sign-in.'
+  echo 'Completed: all 30 accounts use the password entered above without a forced password change.'
 fi
